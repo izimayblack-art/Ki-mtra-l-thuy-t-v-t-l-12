@@ -146,10 +146,9 @@
               <p class="text-sm font-semibold text-teal-950">Tự động đảo trộn ngẫu nhiên câu hỏi &amp; đáp án</p>
               <p class="text-xs text-teal-700">Mỗi lượt làm bài đều xáo trộn thứ tự câu và phương án A/B/C/D</p>
             </div>
-            <label class="relative inline-flex items-center cursor-pointer">
-              <input id="toggleShuffle" type="checkbox" checked class="sr-only peer" />
-              <div class="w-11 h-6 bg-slate-300 rounded-full peer peer-checked:bg-teal-600 after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-full"></div>
-            </label>
+            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-teal-100 text-teal-800 border border-teal-200 shrink-0">
+              🔒 Luôn bật
+            </span>
           </div>
 
           <div class="flex items-center justify-between bg-emerald-50/80 border border-emerald-200 rounded-xl px-4 py-3">
@@ -730,7 +729,7 @@
       state.examFilter = 'all';
       state.timeLeft = EXAM_DURATION_SEC;
 
-      const shouldShuffle = document.getElementById('toggleShuffle').checked;
+      const shouldShuffle = true;
       let list = pickDistinctQuestionsForStudent(state.studentName, state.studentClass).map(q => ({
         ...q,
         options: { ...q.options }
